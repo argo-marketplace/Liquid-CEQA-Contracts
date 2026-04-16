@@ -33,4 +33,4 @@ To contribute or run the analysis locally:
 We welcome contributions from data scientists, policy wonks, and water utility experts. Please see `CONTRIBUTING.md` for our data standards and workflow.
 
 ---
-*Built for the future of California infrastructure transparency.*
+*Built for the future of California infrastructure transparency. Developed to advance the CA public technology principles: https://argo-marketplace.github.io/future_of_california/*
