@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OCDS-CEQA Extension",
+  "description": "A schema for mapping CEQA environmental consulting contracts to OCDS.",
+  "type": "object",
+  "required": ["ocid", "id", "date", "ceqa_extension"],
+  "properties": {
+    "ocid": { "type": "string", "description": "Unique Open Contracting ID" },
+    "id": { "type": "string" },
+    "date": { "type": "string", "format": "date-time" },
+    "tag": { "type": "array", "items": { "type": "string" } },
+    "parties": { "type": "array" },
+    "awards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "value": {
+            "type": "object",
+            "properties": {
+              "amount": { "type": "number" },
+              "currency": { "type": "string", "default": "USD" }
+            }
+          },
+          "suppliers": { "type": "array" }
+        }
+      }
+    },
+    "ceqa_extension": {
+      "type": "object",
+      "properties": {
+        "sch_number": { "type": "string", "pattern": "^[0-9]{10}$" },
+        "document_type": { "enum": ["EIR", "MND", "ND", "NOE"] },
+        "lead_agency": { "type": "string" },
+        "project_name": { "type": "string" }
+      },
+      "required": ["sch_number", "document_type", "lead_agency"]
+    }
+  }
+}
